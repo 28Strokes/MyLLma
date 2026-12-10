@@ -27,6 +27,10 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 find_package(GTest REQUIRED)
 find_package(glog REQUIRED)
 
+# CUDA 运行时：提供 imported target CUDA::cudart，
+# 它自带 /usr/local/cuda/include 和 libcudart 的链接信息，不用手写路径。
+find_package(CUDAToolkit REQUIRED)
+
 # sentencepiece 的 apt 包（0.2.0）没有 CMake config，且 sentencepiece.pc 依赖
 # 缺失的 protobuf-lite.pc，pkg_check_modules 也找不到。这里用项目内的 Find
 # 模块（cmake/FindSentencePiece.cmake）直接定位头文件和库。
@@ -36,6 +40,34 @@ find_package(SentencePiece REQUIRED)
 # Armadillo 走 CMake 内置的 FindArmadillo（module 模式）；
 # 后续链接时使用 ARMADILLO_INCLUDE_DIRS / ARMADILLO_LIBRARIES。
 find_package(Armadillo REQUIRED)
+
+# ---- 框架共享库 ----
+# T4a 先建库；T3 已加入 buffer.cpp。
+# add_library 必须写在 add_subdirectory(test) 之前，
+# 这样 test/ 里的 target 才能看到并链接 myllama。
+add_library(myllama SHARED
+  kuiper/source/base/alloc.cpp
+  kuiper/source/base/alloc_cpu.cpp
+  kuiper/source/base/alloc_cu.cpp
+  kuiper/source/base/buffer.cpp
+)
+
+# PUBLIC：编译 myllama 自己时用，链接 myllama 的 target 也继承。
+# T4b 的 test_llm 只要链接 myllama，就自动拿到 kuiper/include。
+target_include_directories(myllama PUBLIC
+  ${PROJECT_SOURCE_DIR}/kuiper/include
+)
+
+# PRIVATE：glog / CUDA 是 myllama 的实现依赖，不向使用方传播 include 路径。
+target_link_libraries(myllama PRIVATE
+  glog::glog
+  CUDA::cudart
+)
+
+# 产物放到 lib/libmyllama.so，和 scripts/check.sh 里的 LD_LIBRARY_PATH 对应。
+set_target_properties(myllama PROPERTIES
+  LIBRARY_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/lib
+)
 
 # 进入 test/，由 test/CMakeLists.txt 定义 test_llm。
 add_subdirectory(test)
