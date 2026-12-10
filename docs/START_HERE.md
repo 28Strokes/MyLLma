@@ -52,9 +52,9 @@
 
 ## Git 工作流（每课固定动作）
 
-远程仓库：<https://github.com/28Strokes/MyLLma>（PRIVATE，课件目录不入库）
+远程仓库：<https://github.com/28Strokes/MyLLma>（PUBLIC，课件目录不入库）
 
-> GitHub Free 的私有仓库没有服务端分支保护，改为本地 `pre-push` 拦截直推 `main`。
+> `main` 已开启服务端分支保护；本地 `pre-push` 还会再拦截一次直推，作为快速失败。
 
 **开课**
 

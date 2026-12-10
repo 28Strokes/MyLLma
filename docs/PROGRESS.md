@@ -3,8 +3,8 @@
 > 每课结束必须更新本文件；每完成一个"可编译里程碑"也追加一条 checkpoint。
 > 新对话开始时，我会先读这里，确认从哪继续。
 
-- 远程仓库：<https://github.com/28Strokes/MyLLma>（PRIVATE）
-- 分支模型：`main` 只接受 PR（本地 pre-push 拦截直推）+ 每课 `feat/lesson-NN-*` + squash merge + tag `lesson-NN`
+- 远程仓库：<https://github.com/28Strokes/MyLLma>（PUBLIC）
+- 分支模型：`main` 服务端分支保护 + 本地 pre-push 拦截 + 每课 `feat/lesson-NN-*` + squash merge + tag `lesson-NN`
 - 课件 `docs/course-notes/` 与模型权重不入库
 
 ## 状态总表
@@ -107,7 +107,7 @@
 - 提交规范：Conventional Commits + 中文标题 + 中文要点正文（参考 StreamSight）
 - 构建/测试：`bash scripts/check.sh` 通过，2/2
 - 接口变更：无（新增 `scripts/check.sh` 与 Git 约定，已登记 CONVENTIONS）
-- 遗留问题 / 下次注意：仓库最初为 PUBLIC，后转为 PRIVATE；`docs/course-notes/` 保持不入库
+- 遗留问题 / 下次注意：仓库可见性最终为 PUBLIC（经历 PUBLIC → PRIVATE → PUBLIC）；`docs/course-notes/` 保持不入库
 - 自评：不适用（基础设施）
 
 ### 第 1 课 · 2026-12-10（仓库转私有）
@@ -116,6 +116,14 @@
 - 变更：GitHub Free 私有仓库不支持服务端分支保护（403），新增 `.githooks/pre-push` 本地拦截直推 `main`
 - 验证：钩子拦截测试；分支 → push → PR → squash merge 流程通过
 - 遗留问题：clang-format 未安装，格式检查仍为跳过状态
+- 自评：不适用（基础设施）
+
+### 第 1 课 · 2026-12-10（仓库转回 PUBLIC）
+- 目标：恢复 PUBLIC 与服务端分支保护
+- 完成：`gh repo edit --visibility public`；重新应用 `main` 保护（必需 PR、禁止 force push / 删除、`enforce_admins`）
+- 变更：本地 `pre-push` 直推拦截保留，作为快速失败；服务端仍会拒绝绕过
+- 验证：保护 API 返回 `required_pr=0`、`enforce_admins=true`、`force_push=false`
+- 遗留问题：clang-format 改用用户级安装，绕开 APT 依赖冲突
 - 自评：不适用（基础设施）
 
 ## 风险与约定

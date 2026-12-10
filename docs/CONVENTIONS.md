@@ -130,9 +130,9 @@ compute-sanitizer --tool memcheck ./build/test/test_llm --gtest_filter='test_cu_
 
 ## 9. Git 规范
 
-- 远程：<https://github.com/28Strokes/MyLLma>（PRIVATE）。`docs/course-notes/` 与模型权重不入库。
+- 远程：<https://github.com/28Strokes/MyLLma>（PUBLIC）。`docs/course-notes/` 与模型权重不入库。
 - 凭据：`gh auth setup-git` 已配置 HTTPS credential helper（`gh auth git-credential`），push 无需手动输入 token。
-- 模型：Trunk-based。`main` 始终可构建、全量测试通过；禁止直接 push `main`。GitHub Free 私有仓库无服务端分支保护，由 `.githooks/pre-push` 本地拦截（`ALLOW_MAIN_PUSH=1` 可紧急覆盖）。
+- 模型：Trunk-based。`main` 始终可构建、全量测试通过；禁止直接 push `main`。服务端已开分支保护（必需 PR、禁止 force push/删除、`enforce_admins`），本地 `.githooks/pre-push` 再做一次直推拦截。
 - 分支：`feat/lesson-NN-<slug>`（如 `feat/lesson-02-memory-allocator`），合并后删除。
 - 提交：Conventional Commits + **中文**标题 + 中文要点正文（参考 StreamSight 仓库）：
 
