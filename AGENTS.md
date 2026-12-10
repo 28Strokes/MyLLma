@@ -44,6 +44,8 @@
   - <变更点 3：验证结果或核心指标>
   ```
 
+- **提交身份**：仓库级 `user.email` 固定为 `76995612+28Strokes@users.noreply.github.com`（GitHub 规范 noreply），否则 squash merge 会自动追加 `Co-authored-by` trailer。
+
 - **收尾**：`bash scripts/check.sh` → 更新文档 → push → `gh pr create` → review → squash merge → `git tag -a lesson-NN` → push tag → 删除分支
 - **钩子**：`.githooks/`（pre-commit 查格式/大文件，pre-push 拦截直推 `main` 并跑全量测试；`SKIP_CHECKS=1` / `ALLOW_MAIN_PUSH=1` 可紧急覆盖）
 - **绝不提交**：`build/`、`lib/`、`models/`、`*.bin`、`*.gguf`、`tokenizer.model`、`docs/course-notes/`

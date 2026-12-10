@@ -134,6 +134,14 @@
 - 遗留问题：无
 - 自评：不适用（基础设施）
 
+### 第 1 课 · 2026-12-10（修正提交身份）
+- 目标：消除 squash merge 自动追加的 `Co-authored-by` trailer
+- 原因：本地 author 用旧式 noreply `28Strokes@users.noreply.github.com`，GitHub squash 时改写为规范 noreply `76995612+...`，两者不一致被当作共同作者
+- 完成：仓库级 `user.email` 设为规范 noreply；新增 `.mailmap` 统一历史显示；AGENTS/CONVENTIONS 记录规则
+- 验证：本次 PR squash 合并后检查提交正文不应再含 `Co-authored-by`
+- 遗留问题：历史 #1–#4 的 trailer 保留（不改写受保护分支）
+- 自评：不适用（基础设施）
+
 ## 风险与约定
 
 - **接口漂移**：每课冻结的接口登记到 `CONVENTIONS.md` 第 8 节；下一课只读头文件，不重新设计。
