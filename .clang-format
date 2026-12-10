@@ -6,6 +6,8 @@ PointerAlignment: Left
 
 QualifierAlignment: Left
 ColumnLimit: 100
+AllowShortFunctionsOnASingleLine: None
+AllowShortLambdasOnASingleLine: None
 IncludeBlocks: Merge
 RawStringFormats:
 - Language: TextProto

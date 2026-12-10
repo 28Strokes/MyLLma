@@ -126,6 +126,14 @@
 - 遗留问题：clang-format 改用用户级安装，绕开 APT 依赖冲突
 - 自评：不适用（基础设施）
 
+### 第 1 课 · 2026-12-10（clang-format 生效）
+- 目标：启用 pre-commit 格式门禁
+- 完成：用户级 venv 安装 clang-format 18.1.8（绕开 APT 的 libllvm18 版本冻结冲突），软链到 `~/.local/bin/clang-format`
+- 配置：`.clang-format` 增加 `AllowShortFunctionsOnASingleLine: None` 与 `AllowShortLambdasOnASingleLine: None`，保持 gtest 用例多行可读
+- 验证：`clang-format --dry-run --Werror test/test_main.cpp test/test_hello.cpp` 通过
+- 遗留问题：无
+- 自评：不适用（基础设施）
+
 ## 风险与约定
 
 - **接口漂移**：每课冻结的接口登记到 `CONVENTIONS.md` 第 8 节；下一课只读头文件，不重新设计。

@@ -24,6 +24,7 @@
 - GTest 1.14.0 / glog 0.6.0 的 config 在 `/usr/lib/x86_64-linux-gnu/cmake/`，链接 target 为 `GTest::gtest`、`glog::glog`。
 - sentencepiece 0.2.0（apt）**没有 CMake config**，且 `sentencepiece.pc` 依赖缺失的 `protobuf-lite.pc`；需自写 `cmake/FindSentencePiece.cmake`（头文件 `/usr/include/sentencepiece_processor.h`，库 `/usr/lib/x86_64-linux-gnu/libsentencepiece.so`）。
 - Armadillo 12.6.7 走内置 `FindArmadillo`，变量是大写 `ARMADILLO_INCLUDE_DIRS` / `ARMADILLO_LIBRARIES`。
+- clang-format：APT 因 `libllvm18` 版本冻结冲突装不上（要求 `=1:18.1.3-1`，系统是 `1:18.1.3-1ubuntu1`），改用用户级 venv：`~/.local/venvs/clang-format`（18.1.8），软链到 `~/.local/bin/clang-format`。**不要为此升级/降级系统 LLVM**。
 
 ## 2. 目录约定
 
