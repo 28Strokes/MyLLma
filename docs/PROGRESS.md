@@ -107,7 +107,7 @@
 - 提交规范：Conventional Commits + 中文标题 + 中文要点正文（参考 StreamSight）
 - 构建/测试：`bash scripts/check.sh` 通过，2/2
 - 接口变更：无（新增 `scripts/check.sh` 与 Git 约定，已登记 CONVENTIONS）
-- 遗留问题 / 下次注意：仓库为 PUBLIC，`docs/course-notes/` 已被忽略；分支保护待确认
+- 遗留问题 / 下次注意：仓库为 PUBLIC，`docs/course-notes/` 已被忽略；分支保护已开启（禁止直推、要求 PR）
 - 自评：不适用（基础设施）
 
 ## 风险与约定
