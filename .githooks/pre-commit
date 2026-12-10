@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# 提交前检查：空白错误、大文件/权重、代码格式。
+set -euo pipefail
+
+# 1. 行尾空白、冲突标记
+git diff --cached --check
+
+# 2. 拒绝模型权重、tokenizer 和大文件
+while IFS= read -r -d '' f; do
+  case "$f" in
+    *.bin|*.gguf|*.safetensors|*.onnx|tokenizer.model)
+      echo "[pre-commit] 拒绝提交模型/分词器文件: $f" >&2
+      exit 1
+      ;;
+  esac
+  size=$(stat -c%s "$f" 2>/dev/null || echo 0)
+  if [ "$size" -gt 10485760 ]; then
+    echo "[pre-commit] 拒绝提交超过 10MB 的文件: $f (${size} bytes)" >&2
+    exit 1
+  fi
+done < <(git diff --cached --name-only --diff-filter=ACM -z)
+
+# 3. clang-format 检查（未安装则跳过并提示）
+if command -v clang-format >/dev/null 2>&1; then
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    if ! clang-format --dry-run --Werror "$f" >/dev/null 2>&1; then
+      echo "[pre-commit] 格式不符合 .clang-format: $f" >&2
+      echo "[pre-commit] 修复：clang-format -i \"$f\" 后重新 add" >&2
+      exit 1
+    fi
+  done < <(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(c|cc|cpp|h|hpp|cu|cuh)$' || true)
+else
+  echo "[pre-commit] 未安装 clang-format，跳过格式检查" >&2
+fi

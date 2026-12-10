@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# 推送前跑全量构建与测试。紧急情况可用 SKIP_CHECKS=1 git push 跳过。
+set -euo pipefail
+
+if [ "${SKIP_CHECKS:-0}" = "1" ]; then
+  echo "[pre-push] SKIP_CHECKS=1，跳过检查" >&2
+  exit 0
+fi
+
+ROOT="$(git rev-parse --show-toplevel)"
+exec bash "$ROOT/scripts/check.sh"
