@@ -52,7 +52,9 @@
 
 ## Git 工作流（每课固定动作）
 
-远程仓库：<https://github.com/28Strokes/MyLLma>（PUBLIC，课件目录不入库）
+远程仓库：<https://github.com/28Strokes/MyLLma>（PRIVATE，课件目录不入库）
+
+> GitHub Free 的私有仓库没有服务端分支保护，改为本地 `pre-push` 拦截直推 `main`。
 
 **开课**
 
@@ -101,8 +103,8 @@ git push origin lesson-02
 **本地钩子**（已配置 `core.hooksPath=.githooks`）
 
 - `pre-commit`：空白检查、拒绝 >10MB 和权重文件、clang-format
-- `pre-push`：跑 `scripts/check.sh`
-- 紧急跳过：`SKIP_CHECKS=1 git push`
+- `pre-push`：拒绝直接 push `main`；跑 `scripts/check.sh`
+- 紧急跳过：`SKIP_CHECKS=1 git push`（跳过测试）或 `ALLOW_MAIN_PUSH=1 git push`（允许直推 main）
 
 ## 目录说明
 
@@ -124,4 +126,4 @@ docs/
 第 1 课已完成并入库（tag `lesson-01`）。下一课：第 2 课「内存与设备管理」，交接卡：`docs/lessons/第02课-内存与设备管理.md`。
 
 > 说明：`docs/` 只放学习资料和进度，不是最终代码仓库的一部分；代码从 `/home/hyt/MyLLama` 根目录开始写。
-> `docs/course-notes/` 是课程方版权资料，已加入 `.gitignore`，不推送到公开仓库。
+> `docs/course-notes/` 是课程方版权资料，已加入 `.gitignore`，不推送到远程仓库。

@@ -28,9 +28,10 @@
 
 ## Git 工作流（每课强制）
 
-- 远程仓库：<https://github.com/28Strokes/MyLLma>（**PUBLIC**）
-- 公开仓库**不包含** `docs/course-notes/`（课程方版权资料，已 gitignore，本地保留）
+- 远程仓库：<https://github.com/28Strokes/MyLLma>（**PRIVATE**）
+- `docs/course-notes/` 仍不入库（课程方版权资料，只本地保存）
 - `main` 永远可构建、测试全绿；**禁止直接 push main**，每课走分支 + PR
+- GitHub Free 不为私有仓库提供服务端分支保护，由 `.githooks/pre-push` 本地拦截直推 `main`（紧急用 `ALLOW_MAIN_PUSH=1` 覆盖）
 - **开课**：`git switch main && git pull` → `git switch -c feat/lesson-NN-<slug>` →（可选）按 `.github/ISSUE_TEMPLATE/lesson.md` 建 issue
 - **开发**：每完成一个任务提交一次；每个可编译 checkpoint 更新 `PROGRESS.md` 并提交
 - **提交格式**（StreamSight 规范：Conventional Commits + 中文标题 + 中文要点正文）：
@@ -44,7 +45,7 @@
   ```
 
 - **收尾**：`bash scripts/check.sh` → 更新文档 → push → `gh pr create` → review → squash merge → `git tag -a lesson-NN` → push tag → 删除分支
-- **钩子**：`.githooks/`（pre-commit 查格式/大文件，pre-push 跑全量测试；`SKIP_CHECKS=1` 可紧急跳过）
+- **钩子**：`.githooks/`（pre-commit 查格式/大文件，pre-push 拦截直推 `main` 并跑全量测试；`SKIP_CHECKS=1` / `ALLOW_MAIN_PUSH=1` 可紧急覆盖）
 - **绝不提交**：`build/`、`lib/`、`models/`、`*.bin`、`*.gguf`、`tokenizer.model`、`docs/course-notes/`
 
 ## 教学要求

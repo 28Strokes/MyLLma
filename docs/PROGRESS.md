@@ -3,8 +3,8 @@
 > 每课结束必须更新本文件；每完成一个"可编译里程碑"也追加一条 checkpoint。
 > 新对话开始时，我会先读这里，确认从哪继续。
 
-- 远程仓库：<https://github.com/28Strokes/MyLLma>（PUBLIC）
-- 分支模型：`main` 保护 + 每课 `feat/lesson-NN-*` + PR squash merge + tag `lesson-NN`
+- 远程仓库：<https://github.com/28Strokes/MyLLma>（PRIVATE）
+- 分支模型：`main` 只接受 PR（本地 pre-push 拦截直推）+ 每课 `feat/lesson-NN-*` + squash merge + tag `lesson-NN`
 - 课件 `docs/course-notes/` 与模型权重不入库
 
 ## 状态总表
@@ -107,7 +107,15 @@
 - 提交规范：Conventional Commits + 中文标题 + 中文要点正文（参考 StreamSight）
 - 构建/测试：`bash scripts/check.sh` 通过，2/2
 - 接口变更：无（新增 `scripts/check.sh` 与 Git 约定，已登记 CONVENTIONS）
-- 遗留问题 / 下次注意：仓库为 PUBLIC，`docs/course-notes/` 已被忽略；分支保护已开启（禁止直推、要求 PR）
+- 遗留问题 / 下次注意：仓库最初为 PUBLIC，后转为 PRIVATE；`docs/course-notes/` 保持不入库
+- 自评：不适用（基础设施）
+
+### 第 1 课 · 2026-12-10（仓库转私有）
+- 目标：仓库由 PUBLIC 改为 PRIVATE，推送统一走 GitHub CLI 凭据
+- 完成：`gh repo edit --visibility private`；确认 HTTPS credential helper 为 `gh auth git-credential`
+- 变更：GitHub Free 私有仓库不支持服务端分支保护（403），新增 `.githooks/pre-push` 本地拦截直推 `main`
+- 验证：钩子拦截测试；分支 → push → PR → squash merge 流程通过
+- 遗留问题：clang-format 未安装，格式检查仍为跳过状态
 - 自评：不适用（基础设施）
 
 ## 风险与约定
