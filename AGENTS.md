@@ -28,10 +28,10 @@
 
 ## Git 工作流（每课强制）
 
-- 远程仓库：<https://github.com/28Strokes/MyLLma>（**PRIVATE**）
-- `docs/course-notes/` 仍不入库（课程方版权资料，只本地保存）
+- 远程仓库：<https://github.com/28Strokes/MyLLma>（**PUBLIC**）
+- `docs/course-notes/` 不入库（课程方版权资料，只本地保存）
 - `main` 永远可构建、测试全绿；**禁止直接 push main**，每课走分支 + PR
-- GitHub Free 不为私有仓库提供服务端分支保护，由 `.githooks/pre-push` 本地拦截直推 `main`（紧急用 `ALLOW_MAIN_PUSH=1` 覆盖）
+- 服务端已开分支保护；`.githooks/pre-push` 再本地拦截直推 `main`（双保险；`ALLOW_MAIN_PUSH=1` 只能绕过本地检查，服务端仍会拒绝）
 - **开课**：`git switch main && git pull` → `git switch -c feat/lesson-NN-<slug>` →（可选）按 `.github/ISSUE_TEMPLATE/lesson.md` 建 issue
 - **开发**：每完成一个任务提交一次；每个可编译 checkpoint 更新 `PROGRESS.md` 并提交
 - **提交格式**（StreamSight 规范：Conventional Commits + 中文标题 + 中文要点正文）：
