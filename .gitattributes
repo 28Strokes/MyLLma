@@ -1,0 +1,21 @@
+# 统一按 LF 入库，避免 Windows/Linux 换行差异
+* text=auto eol=lf
+
+*.c   text
+*.cc  text
+*.cpp text
+*.h   text
+*.hpp text
+*.cu  text
+*.cuh text
+*.md  text
+*.sh  text
+*.cmake text
+CMakeLists.txt text
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.bin binary
+*.gguf binary
+*.safetensors binary
