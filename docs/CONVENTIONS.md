@@ -116,8 +116,15 @@ compute-sanitizer --tool memcheck ./build/test/test_llm --gtest_filter='test_cu_
 
 | 模块 | 符号 | 约定 | 冻结于 |
 |---|---|---|---|
-| 构建 | `test_llm` | 测试可执行文件名 | 第1课 |
-| 构建 | `myllama` | 框架共享库名（`lib/libmyllama.so`） | 第1课 |
+| 构建 | `test_llm` | 测试可执行文件名；链接 `myllama`（继承其 PUBLIC include）与 `GTest::gtest`/`glog::glog`，不链 `gtest_main` | 第1课（T4b 扩展） |
+| 构建 | `test_llm`（CUDA 测试） | `test_cu/*.cu` 加入 `test_llm`；链接 `CUDA::cudart`，`CUDA_RUNTIME_LIBRARY Shared`；本课不需要 `CUDA_SEPARABLE_COMPILATION` | 第2课 |
+| 构建 | `myllama` | 框架共享库 target/产物 `lib/libmyllama.so`；`PUBLIC` include `kuiper/include`；`PRIVATE` 链接 `glog::glog`、`CUDA::cudart` | 第1课（T4a 扩展） |
+| 依赖 | `CUDA::cudart` | `find_package(CUDAToolkit REQUIRED)` 提供的 imported target；`myllama` 以 PRIVATE 链接 | 第2课 |
+| base | `base::DeviceType` | `kDeviceUnknown=0`、`kDeviceCPU=1`、`kDeviceCUDA=2`；底层 `uint8_t` | 第2课 |
+| base | `base::MemcpyKind` | `kMemcpyCPU2CPU=0`、`kMemcpyCPU2CUDA=1`、`kMemcpyCUDA2CPU=2`、`kMemcpyCUDA2CUDA=3` | 第2课 |
+| base | `base::DeviceAllocator` | 虚析构；纯虚 `allocate/release`；`memcpy/memset_zero`；`device_type()` | 第2课 |
+| base | 分配器实现/工厂 | `CPUDeviceAllocator`（malloc/free）、`CUDADeviceAllocator`（cudaMalloc/cudaFree）；工厂 `get_instance()` 返回 `shared_ptr` | 第2课 |
+| base | `base::Buffer` | 拥有/借用内存；`use_external=true` 不释放；`copy_from` 用目标 allocator、长度取 min、方向由两端 `device_type` 决定；`NoCopyable` + `enable_shared_from_this` | 第2课 |
 | 目录 | `kuiper/include` / `kuiper/source` | 头文件根 / 源码根 | 第1课 |
 | 语言 | C++17 / CUDA 17 | 全项目标准 | 第1课 |
 | 构建 | `cmake/cuda.cmake` | 架构探测；必须在 `project()` 前 include，输出 `CMAKE_CUDA_ARCHITECTURES=89` | 第1课 |
