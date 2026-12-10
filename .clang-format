@@ -1,0 +1,19 @@
+# Use the Google style in this project.
+BasedOnStyle: Google
+
+DerivePointerAlignment: false
+PointerAlignment: Left
+
+QualifierAlignment: Left
+ColumnLimit: 100
+AllowShortFunctionsOnASingleLine: None
+AllowShortLambdasOnASingleLine: None
+IncludeBlocks: Merge
+RawStringFormats:
+- Language: TextProto
+  Delimiters:
+  - 'pb'
+  - 'proto'
+  BasedOnStyle: Google
+
+CommentPragmas: '(@copydoc|@copybrief|@see)'

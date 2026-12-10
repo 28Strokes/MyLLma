@@ -1,0 +1,43 @@
+# ---- 构建产物 ----
+build/
+lib/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.o
+*.so
+*.a
+
+# ---- 模型权重与分词器（体积大，绝不入库）----
+models/
+*.bin
+*.gguf
+*.safetensors
+*.onnx
+tokenizer.model
+tokenizer.json
+tokenizer_config.json
+
+# ---- 课程方课件（第三方版权资料，公开仓库不收录；本地保留）----
+docs/course-notes/
+
+# ---- 日志与临时文件 ----
+log/
+tmp/
+*.log
+core
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv/
+
+# ---- 编辑器 / IDE ----
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---- 操作系统 ----
+.DS_Store

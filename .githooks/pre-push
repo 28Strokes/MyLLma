@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# 推送前门禁：
+#   1. 禁止直接 push main（本地模拟分支保护）
+#   2. 跑全量构建与测试
+# 紧急跳过：SKIP_CHECKS=1（跳过测试）或 ALLOW_MAIN_PUSH=1（允许直推 main）
+set -euo pipefail
+
+# 1. 拦截直推 main。git 调用钩子时 stdin 是待推送的 ref 列表；
+#    手动执行时 stdin 是终端，跳过读取避免阻塞。
+if [ ! -t 0 ]; then
+  while read -r local_ref local_sha remote_ref remote_sha; do
+    [ -n "${remote_ref:-}" ] || continue
+    if [ "$remote_ref" = "refs/heads/main" ] && [ "${ALLOW_MAIN_PUSH:-0}" != "1" ]; then
+      echo "[pre-push] 禁止直接 push main：请走 feat/lesson-NN-* 分支 + PR" >&2
+      echo "[pre-push] 紧急情况：ALLOW_MAIN_PUSH=1 git push" >&2
+      exit 1
+    fi
+  done
+fi
+
+# 2. 构建与测试
+if [ "${SKIP_CHECKS:-0}" = "1" ]; then
+  echo "[pre-push] SKIP_CHECKS=1，跳过构建与测试" >&2
+  exit 0
+fi
+
+ROOT="$(git rev-parse --show-toplevel)"
+exec bash "$ROOT/scripts/check.sh"
